@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPDP-Memory-Guard — Open-Source DPDP-Native AI Memory Sandbox</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="logo-badge">DPDP</div>
+        <div>
+          <h1>DPDP-Memory-Guard <span class="version-pill">v1.0.0 · MIT Open Source</span></h1>
+          <p class="subtitle">Interactive Sandbox for India's DPDP Act (2023) &amp; Rules (2025) — Partitioned RAG, PII Proxy, Sec 9 Minor Gate &amp; Non-Revival Erasure</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-load-demo" class="btn btn-secondary">Load Full Demo Scenario</button>
+        <button id="btn-reset" class="btn btn-ghost">Reset Sandbox</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live Telemetry Strip -->
+    <section class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">Active Vector Chunks</div>
+        <div class="kpi-value" id="kpi-chunks">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Active PII Vault Keys</div>
+        <div class="kpi-value" id="kpi-keys">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Locked Namespaces (Sec 6(6))</div>
+        <div class="kpi-value warn" id="kpi-locks">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Non-Revival Tombstones</div>
+        <div class="kpi-value teal" id="kpi-tombstones">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Quarantined 1-Yr Logs (Rule 6/8)</div>
+        <div class="kpi-value blue" id="kpi-logs">0</div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Grid -->
+    <section class="workspace-grid">
+      <!-- Column 1: Layer 1 & 2 Ingestion -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>1. Prompt Ingestion &amp; 4-Layer Gate</h2>
+          <span class="tag">Sec 5, 6, 8(5), 9</span>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">Presets:</span>
+          <button class="chip" data-preset="fintech">Fintech KYC + 3rd-Party Ticket</button>
+          <button class="chip" data-preset="minor">EdTech Under-18 (VPC)</button>
+          <button class="chip" data-preset="health">Health AI Query</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Subject ID
+            <input type="text" id="in-subject" value="user_ananya" />
+          </label>
+          <label>
+            Purpose ID
+            <input type="text" id="in-purpose" value="fintech_support" />
+          </label>
+          <label>
+            Notice Version (Sec 5 / Rule 3)
+            <input type="text" id="in-notice" value="dpdp_notice_2027_v1" />
+          </label>
+          <label>
+            Age / VPC Gate (Sec 9 &amp; Rule 10)
+            <select id="in-age">
+              <option value="verified_adult">Verified Adult (18+)</option>
+              <option value="verified_minor_vpc">Under-18 (With VPC Token)</option>
+              <option value="unverified">Unverified Age</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="inline-check">
+            <input type="checkbox" id="in-rule12" />
+            Rule 12 / Fourth Schedule Statutory Minor Exemption
+          </label>
+        </div>
+
+        <label class="full-label">
+          User Prompt / Support Ticket Input
+          <textarea id="in-prompt" rows="3">Hi, my Aadhaar 2345 6789 0123 and PAN ABCDE1234F failed eKYC while transferring to customer:rohan_mehta via ananya@okicici (phone +91 9876543210).</textarea>
+        </label>
+
+        <button id="btn-ingest" class="btn btn-primary full-width">Register Consent &amp; Process Through 4-Layer Gate</button>
+
+        <div id="ingest-output" class="result-box">
+          <div class="placeholder">Click "Process Through 4-Layer Gate" to inspect PII masking, multi-subject lineage, and Sec 9 enforcement.</div>
+        </div>
+      </div>
+
+      <!-- Column 2: Layer 3 Retrieval & Layer 4 Lifecycle Lab -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>2. Partitioned RAG &amp; Erasure Lifecycle Lab</h2>
+          <span class="tag">Sec 6(6), 8(7), 12 &amp; Rule 6/8</span>
+        </div>
+
+        <div class="sub-card">
+          <h3>Semantic Retrieval Test (Real Cosine Similarity)</h3>
+          <div class="inline-form">
+            <input type="text" id="q-subject" value="user_ananya" placeholder="Subject ID" />
+            <input type="text" id="q-purpose" value="fintech_support" placeholder="Purpose ID" />
+            <input type="text" id="q-text" value="Aadhaar PAN eKYC UPI refund" placeholder="Query text..." />
+            <button id="btn-query" class="btn btn-secondary">Query</button>
+          </div>
+          <div id="query-output" class="result-box compact">
+            <div class="placeholder">Run a query to verify partitioned isolation &amp; detokenization.</div>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3>Withdrawal, Cascade Purge &amp; Backup Non-Revival</h3>
+          <div class="inline-form">
+            <input type="text" id="lc-subject" value="user_ananya" placeholder="Target Subject ID (try rohan_mehta!)" />
+            <input type="text" id="lc-purpose" value="fintech_support" placeholder="Purpose ID (blank = all)" />
+          </div>
+          <div class="btn-row">
+            <button id="btn-snapshot" class="btn btn-ghost">1. Take Backup Snapshot</button>
+            <button id="btn-withdraw" class="btn btn-warn">2. Withdraw Consent (Sec 6(6))</button>
+            <button id="btn-erase" class="btn btn-danger">3. Cascade Purge (Sec 12)</button>
+            <button id="btn-restore" class="btn btn-secondary">4. Simulate Backup Restore</button>
+          </div>
+          <div id="lifecycle-output" class="result-box">
+            <div class="placeholder">Test instant namespace lock, multi-subject cascade purge, tombstone non-revival, and 1-year log quarantine.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Live Inspectors -->
+    <section class="inspector-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Active Partitioned Vector Store</h2>
+          <span class="tag teal-tag">Subject + Purpose + Notice Keyed</span>
+        </div>
+        <div id="chunks-table" class="inspector-body">
+          <div class="placeholder">No active vector chunks stored.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Quarantined 1-Year Security Logs (Rule 6(1)(e) / 8(3))</h2>
+          <span class="tag blue-tag">Isolated from AI Retrieval &amp; Training</span>
+        </div>
+        <div id="logs-table" class="inspector-body">
+          <div class="placeholder">No compliance logs recorded yet.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built for <strong>IRYS Presents Prove &amp; Build — Challenge 02</strong> · Implements the blueprint from <em>"The AI Memory Tax"</em> (Challenge 01) · MIT License</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

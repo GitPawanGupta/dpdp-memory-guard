@@ -1,0 +1,27 @@
+{
+  "name": "dpdp-memory-guard",
+  "version": "1.0.0",
+  "description": "Open-source DPDP-Native AI Memory SDK & Interactive Sandbox for India's DPDP Act (2023) and Rules (2025): PII pre-masking, subject-partitioned RAG, Sec 9 minor zero-memory gating, cascade erasure, and 1-year security log quarantine.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "demo": "node examples/demo.js",
+    "serve": "npx --yes serve ."
+  },
+  "keywords": [
+    "dpdp-act",
+    "india-ai",
+    "privacy-engineering",
+    "rag",
+    "llm-security",
+    "pii-redaction",
+    "right-to-erasure",
+    "ai-governance"
+  ],
+  "author": "Pawan Kumar Gupta",
+  "license": "MIT"
+}

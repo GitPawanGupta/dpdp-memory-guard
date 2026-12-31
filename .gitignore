@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+.env
+challenge02_submission_answers.md
+DEMO_WALKTHROUGH_SCRIPT.md
